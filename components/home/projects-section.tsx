@@ -22,7 +22,7 @@ export function ProjectsSection() {
 
   return (
     <>
-      <section className="py-24 bg-[#050505] border-b border-[#161616]">
+      <section className="py-24 bg-[var(--card)] border-b border-[var(--border)]">
         <div className="max-w-7xl mx-auto px-6">
 
           {/* Header */}
@@ -40,9 +40,9 @@ export function ProjectsSection() {
                   Portafolio
                 </span>
               </div>
-              <h2 className="text-white font-black text-3xl md:text-5xl uppercase tracking-tight leading-none">
+              <h2 className="text-[var(--foreground)] font-black text-3xl md:text-5xl uppercase tracking-tight leading-none">
                 45 Proyectos.<br />
-                <span className="text-white/35">Un solo estándar.</span>
+                <span className="text-[var(--muted-foreground)]">Un solo estándar.</span>
               </h2>
             </div>
             <Link
@@ -70,7 +70,7 @@ export function ProjectsSection() {
                   'btn-shine text-xs font-bold tracking-widest uppercase px-4 py-2 border transition-colors duration-200 cursor-pointer',
                   active === cat
                     ? 'bg-emerald-500 border-emerald-500 text-white'
-                    : 'border-[#222] text-white/35 hover:border-emerald-500/40 hover:text-white/65'
+                    : 'border-[var(--border)] text-[var(--muted-foreground)] hover:border-emerald-500/40 hover:text-[var(--foreground)]'
                 )}
               >
                 {cat}
@@ -78,10 +78,10 @@ export function ProjectsSection() {
             ))}
           </motion.div>
 
-          {/* Grid — Apple Staggered Reveal */}
+          {/* Grid */}
           <motion.div
             layout
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[#161616]"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[var(--border)]"
           >
             <AnimatePresence mode="popLayout">
               {filtered.map((project, i) => (
@@ -92,16 +92,13 @@ export function ProjectsSection() {
                   whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                   whileHover={{
                     y: -6,
-                    boxShadow: '0 24px 48px rgba(0,0,0,0.65), 0 0 0 1px rgba(16,185,129,0.25)',
+                    boxShadow: '0 24px 48px rgba(0,0,0,0.3), 0 0 0 1px rgba(16,185,129,0.25)',
                     transition: { type: 'spring', stiffness: 300, damping: 20 },
                   }}
                   exit={{ opacity: 0, scale: 0.96, filter: 'blur(4px)' }}
                   viewport={{ once: true, amount: 0.1 }}
-                  transition={{
-                    ...spring,
-                    delay: (i % 3) * 0.08,
-                  }}
-                  className="bg-[#050505] group relative overflow-hidden cursor-pointer"
+                  transition={{ ...spring, delay: (i % 3) * 0.08 }}
+                  className="bg-[var(--card)] group relative overflow-hidden cursor-pointer"
                   onClick={() => setSelected(project)}
                 >
                   {/* Image */}
@@ -112,7 +109,7 @@ export function ProjectsSection() {
                       fill
                       className="object-cover transition-transform duration-500 group-hover:scale-[1.06]"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                     <div className="absolute inset-0 bg-emerald-500/0 group-hover:bg-emerald-500/7 transition-colors duration-300" />
 
                     {/* Category badge */}
@@ -127,7 +124,7 @@ export function ProjectsSection() {
                       <span className={cn(
                         'text-[10px] font-bold tracking-wider uppercase px-2 py-1',
                         project.status === 'Concluido'
-                          ? 'bg-black/50 text-white/50'
+                          ? 'bg-black/50 text-white/70'
                           : 'bg-emerald-500/20 text-emerald-400'
                       )}>
                         {project.status}
@@ -137,11 +134,11 @@ export function ProjectsSection() {
 
                   {/* Info */}
                   <div className="p-5">
-                    <h3 className="text-white font-bold text-sm leading-snug mb-3 line-clamp-2 group-hover:text-emerald-400 transition-colors duration-200">
+                    <h3 className="text-[var(--foreground)] font-bold text-sm leading-snug mb-3 line-clamp-2 group-hover:text-emerald-500 transition-colors duration-200">
                       {project.nombre}
                     </h3>
                     <div className="space-y-1.5">
-                      <div className="flex items-center gap-2 text-white/35 text-xs">
+                      <div className="flex items-center gap-2 text-[var(--muted-foreground)] text-xs">
                         <MapPin size={11} className="text-emerald-500/60 shrink-0" />
                         <span className="truncate">{project.ubicacion.split(',')[0]}</span>
                       </div>
@@ -169,7 +166,7 @@ export function ProjectsSection() {
           >
             <Link
               href="/contacto"
-              className="btn-shine btn-glow-ghost inline-flex items-center gap-2 border border-white/20 hover:border-emerald-500/60 text-white/50 hover:text-emerald-400 font-bold tracking-widest uppercase text-xs px-8 py-4 transition-all duration-200 cursor-pointer"
+              className="btn-shine btn-glow-ghost inline-flex items-center gap-2 border border-[var(--border)] hover:border-emerald-500/60 text-[var(--muted-foreground)] hover:text-emerald-500 font-bold tracking-widest uppercase text-xs px-8 py-4 transition-all duration-200 cursor-pointer"
             >
               ¿Tienes un proyecto? Hablemos
               <ArrowRight size={14} />

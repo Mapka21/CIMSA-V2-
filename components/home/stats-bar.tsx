@@ -67,7 +67,7 @@ export function StatsBar() {
   const isInView = useInView(ref, { once: true, margin: '-60px 0px' as never })
 
   return (
-    <section className="bg-[#080808] border-y border-[#1a1a1a]">
+    <section className="bg-[var(--card)] border-y border-[var(--border)]">
       <div ref={ref} className="max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-3">
           {stats.map((stat, i) => {
@@ -86,7 +86,7 @@ export function StatsBar() {
                   delay: i * 0.1,
                 }}
                 className={`flex items-center gap-5 py-10 px-6 ${
-                  !isLast ? 'md:border-r border-b md:border-b-0 border-[#1a1a1a]' : ''
+                  !isLast ? 'md:border-r border-b md:border-b-0 border-[var(--border)]' : ''
                 }`}
               >
                 {/* Icon box */}
@@ -104,10 +104,10 @@ export function StatsBar() {
                       active={isInView}
                     />
                   </div>
-                  <div className="text-white font-semibold text-sm tracking-wide uppercase">
+                  <div className="text-[var(--foreground)] font-semibold text-sm tracking-wide uppercase">
                     {stat.label}
                   </div>
-                  <div className="text-white/30 text-xs mt-0.5">
+                  <div className="text-[var(--muted-foreground)] text-xs mt-0.5 opacity-60">
                     {stat.sublabel}
                   </div>
                 </div>

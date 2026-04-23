@@ -34,7 +34,7 @@ export function HeroSection() {
   return (
     <section ref={sectionRef} className="relative min-h-screen flex flex-col overflow-hidden bg-black">
 
-      {/* Parallax background */}
+      {/* Parallax background — siempre oscuro porque es una foto */}
       <motion.div
         className="absolute inset-[-10%] z-0"
         style={{ y: yBg }}
@@ -47,7 +47,6 @@ export function HeroSection() {
           quality={92}
           className="object-cover object-center"
         />
-        {/* Layered dark overlays */}
         <div className="absolute inset-0 bg-black/60" />
         <div className="absolute inset-0 bg-gradient-to-r from-black/88 via-black/40 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/15" />
@@ -67,7 +66,6 @@ export function HeroSection() {
       <div className="relative z-10 flex-1 flex items-center">
         <div className="max-w-7xl mx-auto px-6 w-full pt-28 pb-32">
 
-          {/* Label */}
           <FadeUp delay={0.08} className="flex items-center gap-3 mb-10">
             <span className="block w-8 h-[2px] bg-emerald-500" />
             <span className="text-emerald-500 text-xs font-bold tracking-[0.35em] uppercase">
@@ -75,7 +73,6 @@ export function HeroSection() {
             </span>
           </FadeUp>
 
-          {/* Headline — 2 líneas masivas estilo Apple */}
           <div className="mb-10 space-y-[-0.04em]">
             <motion.div
               initial={{ opacity: 0, y: 48 }}
@@ -98,7 +95,6 @@ export function HeroSection() {
             </motion.div>
           </div>
 
-          {/* Subtitle */}
           <FadeUp delay={0.48}>
             <p className="text-white/50 text-lg md:text-xl max-w-xl leading-relaxed mb-10 font-light tracking-wide">
               Más de 20 años edificando estructuras industriales, comerciales y corporativas
@@ -106,7 +102,6 @@ export function HeroSection() {
             </p>
           </FadeUp>
 
-          {/* CTAs */}
           <FadeUp delay={0.64}>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link

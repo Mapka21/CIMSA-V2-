@@ -19,7 +19,7 @@ const PROJECT_TYPES = [
   'Otro',
 ]
 
-// ─── Underline field ─────────────────────────────────────────────────
+// ─── Field components ─────────────────────────────────────────────────────────
 function Field({
   label, name, type = 'text', required = true, className,
 }: {
@@ -33,23 +33,17 @@ function Field({
         htmlFor={name}
         className={cn(
           'absolute left-0 text-xs font-bold tracking-widest uppercase transition-all duration-200 pointer-events-none',
-          focused || hasVal
-            ? '-top-5 text-emerald-500 text-[10px]'
-            : 'top-3 text-white/30'
+          focused || hasVal ? '-top-5 text-emerald-500 text-[10px]' : 'top-3 text-[var(--muted-foreground)]'
         )}
       >
         {label}{required && ' *'}
       </label>
       <input
-        id={name}
-        name={name}
-        type={type}
-        required={required}
-        autoComplete="off"
+        id={name} name={name} type={type} required={required} autoComplete="off"
         onFocus={() => setFocused(true)}
         onBlur={e => { setFocused(false); setHasVal(!!e.target.value) }}
         onChange={e => setHasVal(!!e.target.value)}
-        className="w-full bg-transparent border-b border-[#2a2a2a] focus:border-emerald-500 text-white text-sm py-3 outline-none transition-colors duration-200 placeholder-transparent"
+        className="w-full bg-transparent border-b border-[var(--border)] focus:border-emerald-500 text-[var(--foreground)] text-sm py-3 outline-none transition-colors duration-200 placeholder-transparent"
       />
     </div>
   )
@@ -64,26 +58,21 @@ function SelectField({ name, label }: { name: string; label: string }) {
         htmlFor={name}
         className={cn(
           'absolute left-0 text-xs font-bold tracking-widest uppercase transition-all duration-200 pointer-events-none',
-          focused || hasVal
-            ? '-top-5 text-emerald-500 text-[10px]'
-            : 'top-3 text-white/30'
+          focused || hasVal ? '-top-5 text-emerald-500 text-[10px]' : 'top-3 text-[var(--muted-foreground)]'
         )}
       >
         {label} *
       </label>
       <select
-        id={name}
-        name={name}
-        required
-        defaultValue=""
+        id={name} name={name} required defaultValue=""
         onFocus={() => setFocused(true)}
         onBlur={e => { setFocused(false); setHasVal(!!e.target.value) }}
         onChange={e => setHasVal(!!e.target.value)}
-        className="w-full bg-transparent border-b border-[#2a2a2a] focus:border-emerald-500 text-white text-sm py-3 outline-none transition-colors duration-200 appearance-none cursor-pointer"
+        className="w-full bg-transparent border-b border-[var(--border)] focus:border-emerald-500 text-[var(--foreground)] text-sm py-3 outline-none transition-colors duration-200 appearance-none cursor-pointer"
       >
-        <option value="" disabled className="bg-[#111]" />
+        <option value="" disabled className="bg-[var(--card)]" />
         {PROJECT_TYPES.map(t => (
-          <option key={t} value={t} className="bg-[#111] text-white">{t}</option>
+          <option key={t} value={t} className="bg-[var(--card)] text-[var(--foreground)]">{t}</option>
         ))}
       </select>
     </div>
@@ -99,40 +88,35 @@ function TextareaField({ name, label }: { name: string; label: string }) {
         htmlFor={name}
         className={cn(
           'absolute left-0 text-xs font-bold tracking-widest uppercase transition-all duration-200 pointer-events-none',
-          focused || count > 0
-            ? '-top-5 text-emerald-500 text-[10px]'
-            : 'top-3 text-white/30'
+          focused || count > 0 ? '-top-5 text-emerald-500 text-[10px]' : 'top-3 text-[var(--muted-foreground)]'
         )}
       >
         {label}
       </label>
       <textarea
-        id={name}
-        name={name}
-        rows={4}
-        maxLength={600}
+        id={name} name={name} rows={4} maxLength={600}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
         onChange={e => setCount(e.target.value.length)}
-        className="w-full bg-transparent border-b border-[#2a2a2a] focus:border-emerald-500 text-white text-sm py-3 outline-none transition-colors duration-200 resize-none"
+        className="w-full bg-transparent border-b border-[var(--border)] focus:border-emerald-500 text-[var(--foreground)] text-sm py-3 outline-none transition-colors duration-200 resize-none"
       />
-      <span className="absolute right-0 bottom-1 text-white/20 text-[10px] font-mono">{count}/600</span>
+      <span className="absolute right-0 bottom-1 text-[var(--muted-foreground)] text-[10px] font-mono opacity-40">
+        {count}/600
+      </span>
     </div>
   )
 }
 
-// ─── Main component ───────────────────────────────────────────────────
+// ─── Main ─────────────────────────────────────────────────────────────────────
 export function ContactoContent() {
   const [status, setStatus] = useState<FormStatus>('idle')
   const formRef = useRef<HTMLFormElement>(null)
-
   const infoRef = useRef(null)
   const infoInView = useInView(infoRef, { once: true, margin: '-60px' })
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
     setStatus('sending')
-    // Simulate network — replace with real endpoint/server action
     await new Promise(r => setTimeout(r, 1200))
     setStatus('success')
     formRef.current?.reset()
@@ -140,10 +124,8 @@ export function ContactoContent() {
 
   return (
     <>
-      {/* ════════════════════════════════════════════
-          HERO
-      ════════════════════════════════════════════ */}
-      <section className="pt-32 pb-16 bg-black border-b border-[#141414]">
+      {/* HERO */}
+      <section className="pt-32 pb-16 bg-[var(--background)] border-b border-[var(--border)]">
         <div className="max-w-7xl mx-auto px-6">
           <motion.div
             initial={{ opacity: 0, y: 40, filter: 'blur(8px)' }}
@@ -152,14 +134,12 @@ export function ContactoContent() {
           >
             <div className="flex items-center gap-3 mb-5">
               <span className="block w-6 h-[2px] bg-emerald-500" />
-              <span className="text-emerald-500 text-xs font-bold tracking-[0.32em] uppercase">
-                Contacto
-              </span>
+              <span className="text-emerald-500 text-xs font-bold tracking-[0.32em] uppercase">Contacto</span>
             </div>
-            <h1 className="font-black text-white uppercase leading-none tracking-tight mb-5 text-[clamp(56px,9vw,120px)]">
+            <h1 className="font-black text-[var(--foreground)] uppercase leading-none tracking-tight mb-5 text-[clamp(56px,9vw,120px)]">
               HABLEMOS.
             </h1>
-            <p className="text-white/35 text-base md:text-lg max-w-md font-light leading-relaxed">
+            <p className="text-[var(--muted-foreground)] text-base md:text-lg max-w-md font-light leading-relaxed">
               Cada proyecto grande empieza con una conversación.
               El equipo de CIMSA responde en menos de 24 horas.
             </p>
@@ -167,21 +147,19 @@ export function ContactoContent() {
         </div>
       </section>
 
-      {/* ════════════════════════════════════════════
-          FORM + INFO
-      ════════════════════════════════════════════ */}
-      <section className="py-20 bg-[#050505]">
+      {/* FORM + INFO */}
+      <section className="py-20 bg-[var(--card)]">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-16 xl:gap-24">
 
-            {/* ── FORM ── */}
+            {/* FORM */}
             <div>
               <motion.h2
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={spring}
-                className="text-white font-black text-2xl uppercase tracking-tight mb-10"
+                className="text-[var(--foreground)] font-black text-2xl uppercase tracking-tight mb-10"
               >
                 Cuéntanos tu proyecto
               </motion.h2>
@@ -194,12 +172,11 @@ export function ContactoContent() {
                   className="flex flex-col items-start gap-5 py-16"
                 >
                   <CheckCircle size={40} className="text-emerald-500" strokeWidth={1.5} />
-                  <h3 className="text-white font-black text-3xl uppercase tracking-tight">
+                  <h3 className="text-[var(--foreground)] font-black text-3xl uppercase tracking-tight">
                     Mensaje recibido.
                   </h3>
-                  <p className="text-white/40 text-sm leading-relaxed max-w-sm">
-                    El equipo de CIMSA revisará tu solicitud y te contactará
-                    en menos de 24 horas hábiles.
+                  <p className="text-[var(--muted-foreground)] text-sm leading-relaxed max-w-sm">
+                    El equipo de CIMSA revisará tu solicitud y te contactará en menos de 24 horas hábiles.
                   </p>
                   <button
                     onClick={() => setStatus('idle')}
@@ -261,16 +238,13 @@ export function ContactoContent() {
               )}
             </div>
 
-            {/* ── INFO ── */}
-            <motion.div
-              ref={infoRef}
-              className="space-y-0 divide-y divide-[#141414]"
-            >
+            {/* INFO */}
+            <motion.div ref={infoRef} className="space-y-0 divide-y divide-[var(--border)]">
               <motion.h2
                 initial={{ opacity: 0, y: 24 }}
                 animate={infoInView ? { opacity: 1, y: 0 } : {}}
                 transition={spring}
-                className="text-white font-black text-2xl uppercase tracking-tight pb-8"
+                className="text-[var(--foreground)] font-black text-2xl uppercase tracking-tight pb-8"
               >
                 Datos de contacto
               </motion.h2>
@@ -279,7 +253,7 @@ export function ContactoContent() {
                 {
                   Icon: Phone,
                   label: 'Teléfono',
-                  value: '(81) 8386-3770 / 3771 / 3772',
+                  value: '(81) 83 86 37 70\n(81) 83 86 37 71\n(81) 83 86 37 72',
                   href: 'tel:+528183863770',
                 },
                 {
@@ -290,8 +264,14 @@ export function ContactoContent() {
                 },
                 {
                   Icon: MapPin,
-                  label: 'Dirección',
-                  value: 'Luis Garza #122, Burócratas Municipales\nApodaca, Nuevo León, México',
+                  label: 'Domicilio de Atención',
+                  value: 'Luis Garza #122, Burócratas Municipales\nApodaca, Nuevo León, C.P. 66604',
+                  href: 'https://maps.google.com/maps?q=Luis+Garza+122,+Apodaca,+Nuevo+Le%C3%B3n',
+                },
+                {
+                  Icon: MapPin,
+                  label: 'Domicilio Fiscal',
+                  value: 'José Timoteo Rosales #3808, Niño Artillero\nMonterrey, N.L., C.P. 64280',
                   href: null,
                 },
                 {
@@ -316,12 +296,16 @@ export function ContactoContent() {
                     {href ? (
                       <a
                         href={href}
-                        className="text-white/70 hover:text-white text-sm leading-relaxed transition-colors whitespace-pre-line"
+                        target={href.startsWith('http') ? '_blank' : undefined}
+                        rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                        className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] text-sm leading-relaxed transition-colors whitespace-pre-line"
                       >
                         {value}
                       </a>
                     ) : (
-                      <p className="text-white/50 text-sm leading-relaxed whitespace-pre-line">{value}</p>
+                      <p className="text-[var(--muted-foreground)] text-sm leading-relaxed whitespace-pre-line">
+                        {value}
+                      </p>
                     )}
                   </div>
                 </motion.div>
@@ -332,22 +316,17 @@ export function ContactoContent() {
         </div>
       </section>
 
-      {/* ════════════════════════════════════════════
-          MAP
-      ════════════════════════════════════════════ */}
-      <section className="h-[420px] md:h-[520px] relative overflow-hidden border-t border-[#141414]">
-        {/* Dark overlay on map */}
-        <div className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-b from-[#050505]/60 to-transparent" />
+      {/* MAP */}
+      <section className="h-[420px] md:h-[520px] relative overflow-hidden border-t border-[var(--border)]">
+        <div className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-b from-[var(--card)]/60 to-transparent" />
         <div className="absolute top-6 left-6 z-20 flex items-center gap-3">
           <span className="block w-4 h-[2px] bg-emerald-500" />
-          <span className="text-emerald-500 text-[10px] font-bold tracking-[0.3em] uppercase">
-            Apodaca, N.L.
-          </span>
+          <span className="text-emerald-500 text-[10px] font-bold tracking-[0.3em] uppercase">Apodaca, N.L.</span>
         </div>
         <iframe
           title="CIMSA Construcciones — Ubicación"
           src="https://maps.google.com/maps?q=Luis+Garza+122,+Apodaca,+Nuevo+Le%C3%B3n,+M%C3%A9xico&output=embed&z=16"
-          className="w-full h-full grayscale opacity-70 hover:opacity-90 hover:grayscale-0 transition-all duration-700"
+          className="w-full h-full opacity-80 hover:opacity-100 transition-all duration-700"
           loading="lazy"
           allowFullScreen
           aria-label="Mapa de ubicación CIMSA"

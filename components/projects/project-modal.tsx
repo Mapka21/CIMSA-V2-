@@ -20,11 +20,8 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => setMounted(true), [])
-
-  // Reset on project change
   useEffect(() => { setPhotoIndex(0) }, [project?.id])
 
-  // Keyboard nav
   const prev = useCallback(() => {
     if (!project) return
     setPhotoIndex(i => Math.max(0, i - 1))
@@ -46,7 +43,6 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
     return () => window.removeEventListener('keydown', handler)
   }, [project, onClose, prev, next])
 
-  // Lock scroll
   useEffect(() => {
     if (!project) return
     document.body.style.overflow = 'hidden'
@@ -75,17 +71,17 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             className="fixed inset-0 z-[60] bg-black/75 backdrop-blur-[6px]"
           />
 
-          {/* Modal panel */}
+          {/* Modal */}
           <motion.div
             key="modal"
             initial={{ opacity: 0, scale: 0.93, y: 24 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.93, y: 24 }}
             transition={{ duration: 0.42, ease }}
-            className="fixed inset-3 sm:inset-6 md:inset-10 lg:inset-[5vw] z-[61] flex flex-col lg:flex-row bg-[#111111] border border-[#252525] overflow-hidden shadow-2xl"
+            className="fixed inset-3 sm:inset-6 md:inset-10 lg:inset-[5vw] z-[61] flex flex-col lg:flex-row bg-[var(--card)] border border-[var(--border)] overflow-hidden shadow-2xl"
           >
-            {/* ── LEFT: Gallery ── */}
-            <div className="relative flex-1 bg-[#0a0a0a] overflow-hidden" style={{ minHeight: 260 }}>
+            {/* LEFT: Gallery */}
+            <div className="relative flex-1 bg-black overflow-hidden" style={{ minHeight: 260 }}>
               <AnimatePresence mode="wait">
                 <motion.div
                   key={photoIndex}
@@ -106,7 +102,6 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 </motion.div>
               </AnimatePresence>
 
-              {/* Prev */}
               {photoIndex > 0 && (
                 <button
                   onClick={prev}
@@ -117,7 +112,6 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 </button>
               )}
 
-              {/* Next */}
               {photoIndex < project.photoCount - 1 && (
                 <button
                   onClick={next}
@@ -128,7 +122,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 </button>
               )}
 
-              {/* Dot indicators */}
+              {/* Dots */}
               <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-1.5 z-10">
                 {Array.from({ length: project.photoCount }).map((_, i) => (
                   <button
@@ -145,39 +139,38 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 ))}
               </div>
 
-              {/* Photo counter */}
               <div className="absolute top-3 left-3 z-10 bg-black/50 px-2 py-1 text-white/60 text-[10px] font-mono">
                 {photoIndex + 1} / {project.photoCount}
               </div>
             </div>
 
-            {/* ── RIGHT: Info panel ── */}
+            {/* RIGHT: Info */}
             <div className="lg:w-[360px] xl:w-[400px] flex flex-col overflow-hidden">
 
               {/* Header */}
-              <div className="flex items-start justify-between p-5 border-b border-[#1e1e1e] shrink-0">
+              <div className="flex items-start justify-between p-5 border-b border-[var(--border)] shrink-0">
                 <div className="pr-4">
                   <span className="inline-block bg-emerald-500 text-white text-[9px] font-black tracking-[0.2em] uppercase px-2 py-0.5 mb-2">
                     {project.categoria}
                   </span>
-                  <h2 className="text-white font-black text-base leading-tight uppercase tracking-tight">
+                  <h2 className="text-[var(--foreground)] font-black text-base leading-tight uppercase tracking-tight">
                     {project.nombre}
                   </h2>
                 </div>
                 <button
                   onClick={onClose}
-                  className="shrink-0 mt-0.5 w-8 h-8 flex items-center justify-center text-white/35 hover:text-white hover:bg-white/8 transition-all duration-150"
+                  className="shrink-0 mt-0.5 w-8 h-8 flex items-center justify-center text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--muted)] transition-all duration-150"
                   aria-label="Cerrar"
                 >
                   <X size={18} />
                 </button>
               </div>
 
-              {/* Scrollable body */}
+              {/* Body */}
               <div className="flex-1 overflow-y-auto p-5 space-y-5">
 
-                {/* Importe — destacado */}
-                <div className="bg-[#0a0a0a] border-l-[3px] border-emerald-500 pl-4 pr-3 py-3">
+                {/* Importe */}
+                <div className="bg-[var(--background)] border-l-[3px] border-emerald-500 pl-4 pr-3 py-3">
                   <p className="text-emerald-500/70 text-[9px] font-bold tracking-[0.2em] uppercase mb-0.5">
                     Importe
                   </p>
@@ -194,13 +187,13 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                     { label: 'Inicio', value: project.inicio },
                     { label: 'Término', value: project.termino },
                   ].map(({ label, value, green }) => (
-                    <div key={label} className="bg-[#0d0d0d] border border-[#1e1e1e] p-3">
+                    <div key={label} className="bg-[var(--background)] border border-[var(--border)] p-3">
                       <p className="text-emerald-500/70 text-[9px] font-bold tracking-[0.18em] uppercase mb-1">
                         {label}
                       </p>
                       <p className={cn(
                         'text-sm font-medium leading-snug',
-                        green ? 'text-emerald-400' : 'text-white/80'
+                        green ? 'text-emerald-400' : 'text-[var(--foreground)] opacity-80'
                       )}>
                         {value}
                       </p>
@@ -213,20 +206,20 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                   <p className="text-emerald-500/70 text-[9px] font-bold tracking-[0.2em] uppercase mb-2">
                     Ubicación
                   </p>
-                  <p className="text-white/65 text-sm flex items-start gap-2 leading-relaxed">
+                  <p className="text-[var(--muted-foreground)] text-sm flex items-start gap-2 leading-relaxed">
                     <MapPin size={12} className="text-emerald-500/60 mt-0.5 shrink-0" />
                     {project.ubicacion}
                   </p>
                 </div>
 
-                {/* Proceso / alcances */}
+                {/* Alcances */}
                 <div>
                   <p className="text-emerald-500/70 text-[9px] font-bold tracking-[0.2em] uppercase mb-3">
                     Alcances del Proyecto
                   </p>
                   <ul className="space-y-2">
                     {project.proceso.map((item, i) => (
-                      <li key={i} className="flex items-start gap-2.5 text-white/60 text-sm leading-relaxed">
+                      <li key={i} className="flex items-start gap-2.5 text-[var(--muted-foreground)] text-sm leading-relaxed">
                         <span className="block w-1 h-1 bg-emerald-500 shrink-0 mt-[7px]" />
                         {item}
                       </li>
@@ -237,7 +230,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               </div>
 
               {/* Footer CTA */}
-              <div className="p-5 border-t border-[#1e1e1e] shrink-0">
+              <div className="p-5 border-t border-[var(--border)] shrink-0">
                 <a
                   href="/contacto"
                   onClick={onClose}
